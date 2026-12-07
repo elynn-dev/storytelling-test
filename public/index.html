@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <title>Story Interaction Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Story Interaction Lab home">
+          <span class="wordmark-mark">✳</span>
+          <span>Story Interaction Lab</span>
+        </a>
+        <span class="topbar-note">AI-assisted story exploration</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">INTERACTIVE STORYBOOK / EXPERIMENT 01</p>
+        <h1>Turn a story into<br /><span>something to explore.</span></h1>
+        <p class="intro-copy">Give a story to the Interaction Suggestion Agent. It will find a small, screen-based activity a child can take part in.</p>
+      </section>
+
+      <section class="workspace" aria-label="Story interaction generator">
+        <form id="story-form" class="story-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">01 / YOUR STORY</p>
+              <h2>Start with a story</h2>
+            </div>
+            <span class="step-number">INPUT</span>
+          </div>
+
+          <label for="story">Story text</label>
+          <textarea id="story" name="story" placeholder="Little Red Riding Hood walked through the forest carrying a basket of food for her grandmother..." required>Little Red Riding Hood walked through the forest carrying a basket of food for her grandmother.</textarea>
+
+          <div class="form-footer">
+            <span class="helper-text">A short passage works best.</span>
+            <button id="generate-button" type="submit">
+              <span>Generate interaction</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </form>
+
+        <section class="result-panel" aria-live="polite">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">02 / AGENT OUTPUT</p>
+              <h2>Interaction suggestion</h2>
+            </div>
+            <span class="step-number">OUTPUT</span>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <div class="empty-illustration" aria-hidden="true">
+              <span class="spark spark-one">✳</span>
+              <span class="book-shape">▱</span>
+              <span class="spark spark-two">✦</span>
+            </div>
+            <p>Your suggestion will appear here.</p>
+            <span>Enter a story and generate an interaction to begin.</span>
+          </div>
+
+          <div id="result" class="result-content" hidden>
+            <article class="result-item">
+              <span class="result-index">01</span>
+              <div>
+                <h3>Suggested interaction</h3>
+                <p id="suggested-interaction"></p>
+              </div>
+            </article>
+            <article class="result-item">
+              <span class="result-index">02</span>
+              <div>
+                <h3>Child action</h3>
+                <p id="child-action"></p>
+              </div>
+            </article>
+            <article class="result-item">
+              <span class="result-index">03</span>
+              <div>
+                <h3>System response</h3>
+                <p id="system-response"></p>
+              </div>
+            </article>
+          </div>
+
+          <p id="status" class="status-message" role="status"></p>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <span>STORY INTERACTION LAB</span>
+        <span>Built as an AI agent prototype</span>
+      </footer>
+    </main>
+  </body>
+</html>
